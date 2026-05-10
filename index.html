@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViajeMais | Agência de Viagens</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <h1>✈️ ViajeMais</h1>
+
+      <nav id="mainNav">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="pacotes">Pacotes</button>
+        <button class="nav-btn" data-view="reservas">Minhas Reservas</button>
+        <button class="nav-btn" data-view="auth">Login/Cadastro</button>
+        <button class="nav-btn admin-only hidden" data-view="admin">Admin</button>
+      </nav>
+
+      <div class="user-box">
+        <span id="usuarioLogadoTexto">Não logado</span>
+        <button id="btnLogout" class="ghost small hidden">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="view active">
+      <div class="hero">
+        <div>
+          <span class="badge-light">Destinos nacionais e internacionais</span>
+          <h2>Encontre sua próxima aventura</h2>
+          <p>Pacotes com preço justo, reserva rápida e atendimento prático.</p>
+          <div class="hero-actions">
+            <button class="primary" onclick="goToView('pacotes')">Ver pacotes</button>
+            <button class="ghost white" onclick="goToView('auth')">Entrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="pacotes" class="view">
+      <div class="section-header">
+        <h2>Pacotes de Viagem</h2>
+        <p class="hint">Filtre por destino, preço e duração</p>
+      </div>
+
+      <div class="filters card">
+        <input id="filtroDestino" type="text" placeholder="Buscar por destino..." />
+        <input id="filtroPreco" type="number" min="0" placeholder="Preço máximo" />
+        <input id="filtroDuracao" type="number" min="1" placeholder="Duração máxima (dias)" />
+        <button class="secondary" id="btnFiltrar">Filtrar</button>
+        <button class="ghost" id="btnLimpar">Limpar</button>
+      </div>
+
+      <div id="listaPacotes" class="grid"></div>
+    </section>
+
+
+    <section id="reservas" class="view">
+      <div class="section-header">
+        <h2>Minhas Reservas</h2>
+        <p class="hint">Acompanhe suas viagens confirmadas</p>
+      </div>
+      <div id="listaReservas" class="list"></div>
+    </section>
+
+
+    <section id="auth" class="view">
+      <div class="section-header">
+        <h2>Login / Cadastro</h2>
+        <p class="hint">Faça login para reservar viagens</p>
+      </div>
+
+      <div class="auth-grid">
+        <form id="formLogin" class="card form">
+          <h3>Login</h3>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginSenha" placeholder="Senha" required minlength="4" />
+          <button type="submit" class="primary">Entrar</button>
+        </form>
+
+        <form id="formCadastro" class="card form">
+          <h3>Criar conta</h3>
+          <input type="text" id="cadNome" placeholder="Nome completo" required minlength="3" />
+          <input type="email" id="cadEmail" placeholder="Email" required />
+          <input type="password" id="cadSenha" placeholder="Senha (mín. 4 caracteres)" required minlength="4" />
+          <button type="submit" class="secondary">Cadastrar</button>
+        </form>
+      </div>
+    </section>
+
+
+    <section id="admin" class="view">
+      <div class="section-header">
+        <h2>Área Administrativa</h2>
+        <p class="hint">Gerencie os pacotes de viagem</p>
+      </div>
+
+      <form id="formPacote" class="card form">
+        <input type="hidden" id="pacoteId" />
+
+        <input type="text" id="destino" placeholder="Destino" required minlength="2" />
+        <input type="number" id="preco" placeholder="Preço" required min="1" />
+        <input type="number" id="duracao" placeholder="Duração (dias)" required min="1" />
+        <input type="number" id="vagas" placeholder="Quantidade de vagas" required min="0" />
+        <input type="url" id="imagem" placeholder="URL da imagem" required />
+        <textarea id="descricao" placeholder="Descrição do pacote" required minlength="10"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="primary">Salvar pacote</button>
+          <button type="button" class="ghost" id="cancelarEdicao">Cancelar edição</button>
+        </div>
+      </form>
+
+      <div id="adminLista" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 ViajeMais - Projeto acadêmico</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
